@@ -29,4 +29,4 @@ The AI opponent runs [Stockfish](https://stockfishchess.org/), free software lic
 
 ## Licence
 
-This project's own code is MIT licensed — see [LICENSE](LICENSE). The Stockfish files under `client/public/stockfish/` are a separate GPL-3.0-licensed component (see above), not covered by the MIT licence.
+This project's own code is MIT licensed — see [LICENSE](LICENSE). The Stockfish files under `client/public/stockfish/` are a separate GPL-3.0-licensed component (see above), not covered by the MIT licence; third-party licences are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
