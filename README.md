@@ -2,6 +2,10 @@
 
 3D medieval chess game. Play solo against an AI opponent at three difficulty levels, or challenge a friend in a private match using a room code. No download, no sign-up required — runs entirely in the browser.
 
+**Play it at [daniyalzia.co.uk/gambit](https://daniyalzia.co.uk/gambit/)**
+
+![A game in progress on the 3D board, with the move history on the right](docs/screenshots/game.jpg)
+
 ## Features
 
 - 3D board with animated piece combat and a cinematic camera on every capture
@@ -9,10 +13,6 @@
 - Private multiplayer rooms with optional passwords
 - Timed and untimed matches
 - Ranked games with a leaderboard and full replays
-
-## Playing
-
-Coming soon at [daniyalzia.co.uk/gambit](https://daniyalzia.co.uk/gambit).
 
 ## Project structure
 
