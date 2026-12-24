@@ -46,10 +46,16 @@ const LOGINS_PER_ACCOUNT_TOTAL = 100;
 const LOGIN_WINDOW_MS = 15 * 60 * 1000;
 const SIGNUPS_PER_VISITOR_PER_HOUR = 10;
 
+// The live site serves the game and this server from one address, so it needs no
+// cross-origin access. Only the local dev client (another port) does.
+const DEV_ORIGIN = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
+
 const app = express();
 app.use(express.json());
 app.use((req, res, next) => {
-  res.header('Access-Control-Allow-Origin', '*');
+  if (!DEV_ORIGIN.test(req.headers.origin ?? '')) return next();
+  res.header('Access-Control-Allow-Origin', req.headers.origin);
+  res.header('Vary', 'Origin');
   res.header('Access-Control-Allow-Headers', 'Content-Type, Authorization');
   res.header('Access-Control-Allow-Methods', 'GET,POST,OPTIONS');
   if (req.method === 'OPTIONS') return res.sendStatus(204);
@@ -64,7 +70,7 @@ const rawConnections = new ConnectionCounter();
 // before the first one was counted.
 const pendingHandshakes = new ConnectionCounter();
 const io = new Server(httpServer, {
-  cors: { origin: '*' },
+  cors: { origin: DEV_ORIGIN },
   // Runs for every brand new connection before socket.io sees it. One that
   // never finishes connecting still sits in memory for ~45s, so a client
   // only gets so many at once.
